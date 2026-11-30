@@ -130,10 +130,12 @@ void process_first(const index& ix, int32_t to_id,
     int32_t dep1 = ix.dep[f1], arr1 = ix.arr[f1];
 
     if (mid1 == to_id) {
+        // FROM -> TO
         st.count++;
         candidate c{p1, arr1 - dep1, path};
         st.top.offer(std::move(c));
     } else {
+        // FROM -> X -> TO
         auto it2 = ix.by_from_to.find(((uint32_t)mid1 << 16) | (uint32_t)to_id);
         if (it2 != ix.by_from_to.end()) {
             win w2 = window_of(ix, it2->second, arr1 + 60, arr1 + 360);
@@ -146,6 +148,7 @@ void process_first(const index& ix, int32_t to_id,
                 path.pop_back();
             }
         }
+        // FROM -> X -> Y -> TO
         win w2 = window_of(ix, ix.by_from[mid1], arr1 + 60, arr1 + 360);
         for (size_t k = 0; k < w2.size(); ++k) {
             int32_t f2 = w2.at(k);
