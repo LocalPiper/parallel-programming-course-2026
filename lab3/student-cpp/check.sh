@@ -5,6 +5,6 @@ set -euo pipefail
 out=$(realpath "$1")
 cd "$(dirname "$0")"
 if [ ! -x out/stage1_check ] || [ tools/stage1_check.cpp -nt out/stage1_check ]; then
-  mkdir -p out && ${CXX:-g++} -O2 -std=c++20 -Wall tools/stage1_check.cpp -o out/stage1_check
+  mkdir -p out && ${CXX:-clang++} -O2 -std=c++20 -Wall tools/stage1_check.cpp -o out/stage1_check
 fi
 exec out/stage1_check "$out" ../data/expected-stage1.txt

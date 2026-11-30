@@ -5,7 +5,7 @@
 # so after the first build only your edited files are recompiled.
 set -euo pipefail
 cd "$(dirname "$0")"
-CXX=${CXX:-g++}
+CXX=${CXX:-clang++}
 FLAGS=(-O2 -std=c++20 -pthread -Wall -Wno-unused-parameter -Wno-unused-private-field)
 KIT_SRC=(src/harness.cpp src/kit.cpp src/schedule.cpp src/airline_client.cpp src/student_aggregator.cpp)
 

@@ -6,6 +6,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [ ! -x out/mock ] || [ tools/mock.cpp -nt out/mock ]; then
   mkdir -p out
-  ${CXX:-g++} -O2 -std=c++20 -pthread -Wall tools/mock.cpp -o out/mock
+  ${CXX:-clang++} -O2 -std=c++20 -pthread -Wall tools/mock.cpp -o out/mock
 fi
 exec out/mock --schedule ../data/schedule.bin --airlines ../data/airlines.conf "$@"
